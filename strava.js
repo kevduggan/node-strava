@@ -147,7 +147,7 @@ var Strava = function(config_obj) {
 		if (typeof id == 'function' && arguments.length == 1) {
 		    callback = id;
 		    params = {};
-		    return self.athlete.koms(params, callback);
+		    throw new Error("Athlete ID is required");
 		}
 		if (params.paginate) {
 		    self._paged_get("/athletes/"+id+"/koms", params, callback);
@@ -165,7 +165,7 @@ var Strava = function(config_obj) {
 		if (typeof id == 'function' && arguments.length == 1) {
 		    callback = id;
 		    params = {};
-		    return self.athlete.friends(params, callback);
+		    return self.athlete.friends.get(params, callback);
 		}
 		if (params.paginate) {
 		    self._paged_get("/athletes/"+id+"/friends", params, callback); 
@@ -183,7 +183,7 @@ var Strava = function(config_obj) {
 		if (typeof id == 'function' && arguments.length == 1) {
 		    callback = id;
 		    params = {};
-		    return self.athlete.folllowers(params, callback);
+		    return self.athlete.followers.get(params, callback);
 		}
 		if (params.paginate) {
 		    self._paged_get("/athletes/"+id+"/followers", params, callback);
@@ -201,7 +201,7 @@ var Strava = function(config_obj) {
 		if (typeof id == 'function' && arguments.length == 1) {
 		    callback = id;
 		    params = {};
-		    return self.athlete.bothfolllowing(params, callback);
+		    throw new Error("Athlete ID is required");
 		}
 		if (params.paginate) {
 		    self._paged_get("/athletes/"+id+"/both-following", params, callback);
