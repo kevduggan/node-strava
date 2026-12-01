@@ -566,7 +566,7 @@ var Strava = function(config_obj) {
 		}
 		fs.readFile(params.filename, function(err, data) {
 		    if (err) {
-			throw err;
+			return callback(err);
 		    }
 		    upload(data, callback);
 		});
