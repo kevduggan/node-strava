@@ -647,13 +647,16 @@ Strava.prototype._delete = function(call, params, callback) {
     this.http.del({uri:url, json:true, qs:params}, callback);
 };
 Strava.prototype._paged_get = function(call, params, callback) {
-    var per_page = 100;
+    var per_page = params.per_page || 100;
     var pages = [];
     var page = [];
     var self = this;
     var pagenum = 1;
     async.doWhilst(function(callback) {
-	self._get(call, {per_page:per_page, page:pagenum}, responseHandler(function(err, res) {
+	var pageParams = _.omit(params, 'paginate');
+	pageParams.per_page = per_page;
+	pageParams.page = pagenum;
+	self._get(call, pageParams, responseHandler(function(err, res) {
 	    if (err) {
 		callback(err, res);
 	    } else {
@@ -666,7 +669,8 @@ Strava.prototype._paged_get = function(call, params, callback) {
 	    }
 	}));
     }, function() {
-	return page.length == per_page;
+	// The API can return fewer items than per_page asks for, so only an empty page ends the loop.
+	return page.length > 0;
     }, function(err) {
 	callback(err, pages);
     });
