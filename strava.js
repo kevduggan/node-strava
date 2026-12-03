@@ -551,7 +551,10 @@ var Strava = function(config_obj) {
 			'Content-Length': length
 		    },
 		}, responseHandler(function(err, body) {
-		    if (params.wait && (!self._checkStatus(body))) {			    
+		    if (err) {
+			return callback(err, body);
+		    }
+		    if (params.wait && (!self._checkStatus(body))) {
 			console.log("Polling...");
 			pollUntil(body.id, callback);
 		    } else {
@@ -599,6 +602,9 @@ var Strava = function(config_obj) {
 		    "Authorization":"Bearer "+self.config.access_token,
 		},
 	    }, responseHandler(function(err, body) {
+		if (err) {
+		    return callback(err, body);
+		}
 		body.done = self._checkStatus(body);
 		callback(err, body);
 	    }));
